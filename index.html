@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Information and Enrollment System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Student Information and Enrollment System</h1>
+    <p>Enter a student's details and the subject they are enrolling in. The record appears beside the form.</p>
+  </header>
+
+  <main class="layout">
+
+    <!-- INPUT: one form collects both student and enrollment data -->
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Enrollment form</h2>
+
+      <form id="enrollmentForm" novalidate>
+        <fieldset>
+          <legend>Student information</legend>
+
+          <div class="field">
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" name="studentId" placeholder="2026-001" autocomplete="off">
+            <p class="error" id="studentId-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Juan Dela Cruz" autocomplete="off">
+            <p class="error" id="fullName-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="course">Course</label>
+            <select id="course" name="course">
+              <option value="">Select a course</option>
+              <option>BS Information Technology</option>
+              <option>BS Computer Science</option>
+              <option>BS Information Systems</option>
+              <option>BS Education</option>
+              <option>BS Business Administration</option>
+            </select>
+            <p class="error" id="course-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="yearLevel">Year level</label>
+            <select id="yearLevel" name="yearLevel">
+              <option value="">Select a year level</option>
+              <option>First Year</option>
+              <option>Second Year</option>
+              <option>Third Year</option>
+              <option>Fourth Year</option>
+            </select>
+            <p class="error" id="yearLevel-error" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Enrollment information</legend>
+
+          <div class="field">
+            <label for="subjectName">Subject name</label>
+            <input type="text" id="subjectName" name="subjectName" placeholder="Introduction to Computing" autocomplete="off">
+            <p class="error" id="subjectName-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="enrollmentStatus">Enrollment status</label>
+            <select id="enrollmentStatus" name="enrollmentStatus">
+              <option value="">Select a status</option>
+              <option>Enrolled</option>
+              <option>Pending</option>
+            </select>
+            <p class="error" id="enrollmentStatus-error" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Save record</button>
+          <button type="reset" class="btn-secondary" id="clearButton">Clear form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- OUTPUT: student and enrollment details shown together in one record -->
+    <section class="panel record" aria-labelledby="record-title" aria-live="polite">
+      <h2 id="record-title">Student record</h2>
+
+      <p class="empty" id="emptyMessage">No record yet. Fill in the form and select Save record.</p>
+
+      <article id="recordCard" hidden>
+        <h3>Student information</h3>
+        <dl>
+          <div><dt>Student ID</dt><dd data-output="studentId"></dd></div>
+          <div><dt>Full name</dt><dd data-output="fullName"></dd></div>
+          <div><dt>Course</dt><dd data-output="course"></dd></div>
+          <div><dt>Year level</dt><dd data-output="yearLevel"></dd></div>
+        </dl>
+
+        <h3>Enrollment information</h3>
+        <dl>
+          <div><dt>Subject name</dt><dd data-output="subjectName"></dd></div>
+          <div>
+            <dt>Enrollment status</dt>
+            <dd><span class="badge" id="statusBadge" data-output="enrollmentStatus"></span></dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

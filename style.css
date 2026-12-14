@@ -1,0 +1,158 @@
+/* ===== Design tokens ===== */
+:root {
+  --ink: #1d2740;          /* main text, headings */
+  --ink-soft: #5b6478;     /* secondary text */
+  --paper: #f5f3ee;        /* page background */
+  --card: #ffffff;         /* panels */
+  --line: #d9d5ca;         /* borders */
+  --accent: #1d2740;       /* primary button */
+  --enrolled-bg: #dff1e4;
+  --enrolled-text: #1b5e34;
+  --pending-bg: #fdecc8;
+  --pending-text: #7a4b00;
+  --error: #b3261e;
+  --radius: 6px;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ===== Header ===== */
+.site-header {
+  padding: 2rem 1.5rem 1rem;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.site-header h1 { font-size: 1.9rem; }
+.site-header p  { margin: .4rem 0 0; color: var(--ink-soft); max-width: 60ch; }
+
+/* ===== Layout: form on the left, record on the right ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+  align-items: start;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.panel > h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+
+/* ===== Form ===== */
+fieldset {
+  border: 0;
+  border-top: 2px solid var(--ink);
+  margin: 0 0 1.25rem;
+  padding: .75rem 0 0;
+}
+legend {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  padding-right: .75rem;
+}
+
+.field { margin-bottom: .9rem; }
+
+label {
+  display: block;
+  font-size: .9rem;
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+
+input, select {
+  width: 100%;
+  padding: .6rem .7rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #a9a597;
+  border-radius: var(--radius);
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid #e8a317;
+  outline-offset: 1px;
+}
+.field.invalid input,
+.field.invalid select { border-color: var(--error); }
+
+.error {
+  min-height: 1.1rem;
+  margin: .2rem 0 0;
+  font-size: .85rem;
+  color: var(--error);
+}
+
+/* ===== Buttons ===== */
+.actions { display: flex; gap: .75rem; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: .65rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.btn-primary   { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.btn-primary:hover { background: #2c3a5e; }
+.btn-secondary { background: transparent; color: var(--ink); border: 1px solid #a9a597; }
+.btn-secondary:hover { background: #efece4; }
+
+/* ===== Record display ===== */
+.empty { color: var(--ink-soft); margin: 0; }
+
+#recordCard h3 {
+  font-size: 1rem;
+  padding-bottom: .35rem;
+  margin-bottom: .5rem;
+  border-bottom: 2px solid var(--ink);
+}
+#recordCard h3:not(:first-child) { margin-top: 1.5rem; }
+
+dl { margin: 0; }
+dl > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: .75rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+dt { color: var(--ink-soft); }
+dd { margin: 0; font-weight: 600; }
+
+/* ===== Status badge (class is set by script.js) ===== */
+.badge {
+  display: inline-block;
+  padding: .15rem .7rem;
+  border-radius: 999px;
+  font-size: .9rem;
+}
+.badge.enrolled { background: var(--enrolled-bg); color: var(--enrolled-text); }
+.badge.pending  { background: var(--pending-bg);  color: var(--pending-text); }
+
+/* ===== Small screens ===== */
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  dl > div { grid-template-columns: 1fr; gap: 0; }
+}
